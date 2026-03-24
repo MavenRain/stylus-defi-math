@@ -1,0 +1,6 @@
+[toolchain]
+# Nightly required by stylus-sdk (unstable flags for WASM size optimization).
+# Would use stable if upstream permitted it.
+channel = "nightly"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

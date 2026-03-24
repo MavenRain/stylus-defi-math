@@ -1,0 +1,33 @@
+[package]
+name = "stylus-defi-math"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Gas-optimized DeFi math primitives for Arbitrum Stylus smart contracts"
+repository = "https://github.com/TBD/stylus-defi-math"
+keywords = ["arbitrum", "stylus", "defi", "math", "wasm"]
+categories = ["cryptography::cryptocurrencies", "no-std", "mathematics"]
+
+[dependencies]
+stylus-sdk = "0.10.0"
+alloy-primitives = { version = "0.8", default-features = false }
+alloy-sol-types = { version = "0.8", default-features = false }
+
+[dev-dependencies]
+proptest = "1"
+# stylus-test = "0.10"  # TODO: re-enable once alloy-consensus nightly compat is fixed
+
+[features]
+default = ["std"]
+std = []
+export-abi = ["stylus-sdk/export-abi"]
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[profile.release]
+codegen-units = 1
+strip = true
+lto = true
+panic = "abort"
+opt-level = "s"
